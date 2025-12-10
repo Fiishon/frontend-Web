@@ -1,0 +1,57 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>Bienvenido</h2>
+      <p>Plataforma de Aprendizaje</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Campo Correo -->
+      <div class="form-group">
+        <label for="correo">Correo Electrónico</label>
+        <input 
+          type="email" 
+          id="correo" 
+          formControlName="correo" 
+          placeholder="admin@ejemplo.com"
+          [class.input-error]="loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched"
+        >
+        <small *ngIf="loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched" class="error-msg">
+          Ingresa un correo válido.
+        </small>
+      </div>
+
+      <!-- Campo Contraseña -->
+      <div class="form-group">
+        <label for="contraseña">Contraseña</label>
+        <input 
+          type="password" 
+          id="contraseña" 
+          formControlName="contraseña" 
+          placeholder="••••••••"
+          [class.input-error]="loginForm.get('contraseña')?.invalid && loginForm.get('contraseña')?.touched"
+        >
+        <small *ngIf="loginForm.get('contraseña')?.invalid && loginForm.get('contraseña')?.touched" class="error-msg">
+          La contraseña es requerida (min 8 caracteres).
+        </small>
+      </div>
+
+      <!-- Mensaje de Error Global -->
+      <div *ngIf="errorMessage" class="alert-box">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Botón Submit -->
+      <button type="submit" [disabled]="loginForm.invalid || isLoading" class="btn-submit">
+        <span *ngIf="!isLoading">Iniciar Sesión</span>
+        <span *ngIf="isLoading" class="loader"></span>
+      </button>
+
+    </form>
+    
+    <div class="login-footer">
+      <p>¿Olvidaste tu contraseña? <a href="#">Recuperar</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,105 @@
+<div class="panel-container">
+  
+  <div class="panel-header">
+    <div>
+      <h2>Lenguajes de Programación</h2>
+      <p>Administra el catálogo de lenguajes disponibles.</p>
+    </div>
+    <!-- Botón Agregar -->
+    <button class="btn-add" (click)="openAddModal()">
+      <span class="icon">+</span> Nuevo Lenguaje
+    </button>
+  </div>
+
+  <div class="table-card">
+    <!-- Estado de Carga -->
+    <div *ngIf="isLoading && !showModal" class="loading-state">
+      <div class="spinner"></div>
+      <p>Cargando datos...</p>
+    </div>
+
+    <!-- Tabla -->
+    <table *ngIf="!isLoading || showModal" class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Color</th>
+          <th class="text-right">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of lenguajes">
+          <td class="id-col">#{{ item.id }}</td>
+          <td>
+            <div class="name-cell">
+              <!-- Bolita de color visual -->
+              <span class="color-dot" [style.background-color]="item.color_hex"></span>
+              {{ item.nombre }}
+            </div>
+          </td>
+          <td>
+            <span class="badge">{{ item.color_hex }}</span>
+          </td>
+          <td class="text-right">
+            <div class="action-buttons">
+              <!-- Botón Editar -->
+              <button class="btn-icon edit" (click)="openEditModal(item)" title="Editar">
+                ✏️
+              </button>
+              
+              <!-- Botón Eliminar -->
+              <button class="btn-icon delete" (click)="deleteLenguaje(item.id)" title="Eliminar">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+        
+        <!-- Estado Vacío -->
+        <tr *ngIf="lenguajes.length === 0 && !isLoading">
+          <td colspan="4" class="empty-state">
+            No hay lenguajes registrados.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ modalTitle }}</h3>
+      <button class="btn-close" (click)="closeModal()">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <form [formGroup]="lenguajeForm" (ngSubmit)="saveLenguaje()">
+        
+        <div class="form-group">
+          <label>Nombre del Lenguaje</label>
+          <input type="text" formControlName="nombre" placeholder="Ej: Python">
+          <small *ngIf="lenguajeForm.get('nombre')?.invalid && lenguajeForm.get('nombre')?.touched" class="error-msg">Requerido</small>
+        </div>
+
+        <div class="form-group">
+          <label>Color Identificativo</label>
+          <div class="color-picker-wrapper">
+            <input type="color" formControlName="color_hex">
+            <input type="text" formControlName="color_hex" placeholder="#000000">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn-save" [disabled]="lenguajeForm.invalid || isLoading">
+            {{ isLoading ? 'Guardando...' : 'Guardar' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

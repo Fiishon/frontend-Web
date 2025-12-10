@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  // Importamos RouterOutlet para poder usarlo en el template
+  imports: [CommonModule, RouterOutlet],
+  template: `
+    <!-- Aquí es donde Angular cargará tus páginas (Login, Dashboard, etc.) -->
+    <router-outlet></router-outlet>
+  `,
+  styles: [] // Sin estilos globales por ahora
 })
 export class App {
-  protected readonly title = signal('frontend-web');
+  title = 'Plataforma Educativa';
 }
